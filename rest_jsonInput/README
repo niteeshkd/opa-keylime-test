@@ -1,0 +1,26 @@
+1) Install OPA (refer https://www.openpolicyagent.org/docs/latest )
+    $ curl -L -o opa https://openpolicyagent.org/downloads/v0.55.0/opa_linux_amd64_static
+    $ chmod 755 ./opa
+
+2) Install opa-python-client (if not installed).
+    $ pip install opa-python-client 
+
+3) Create certificate (optional)
+    $ openssl req -nodes -x509 -sha256 -newkey rsa:4096 -keyout mba_opa.key -out mba_opa.crt
+
+4) Start OPA server
+    $ ./opa --server
+    or
+    $ ./opa --server --tls-cert-file=./mba_opa.crt --tls-private-key-file ./mba_opa.key 
+
+5) Upload the policy
+    $ cat keylime-mbpolicy.rego
+    package mbpolicy
+    allow {
+    ...
+     
+    $ ./upload_data_policy.py -p keylime-mbpolicy.rego -s "mbpolicy"
+
+6) Check the boot log against the policy
+    $ ./check_rule.py -i keylime-tpm2evlog.json -s "mbpolicy" -r allow
+

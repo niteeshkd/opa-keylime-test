@@ -1,0 +1,1 @@
+$ opa eval -d keylime-tpm2evlog.json -d keylime-mbpolicy.rego "data.mbpolicy.allow"
